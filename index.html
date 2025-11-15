@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberLeague - Турниры и киберспорт</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero__overlay"></div>
+        <nav class="nav container">
+            <a class="nav__logo" href="#">CyberLeague: CS</a>
+            <ul class="nav__links">
+                <li><button class="nav__link is-active" type="button" data-tab-target="register">Регистрация</button></li>
+                <li><button class="nav__link" type="button" data-tab-target="schedule">Расписание</button></li>
+                <li><button class="nav__link" type="button" data-tab-target="brackets">Сетка</button></li>
+                <li><button class="nav__link" type="button" data-tab-target="results">Результаты</button></li>
+                <li><button class="nav__link" type="button" data-tab-target="profiles">Команды</button></li>
+                <li><button class="nav__link" type="button" data-tab-target="streams">Трансляции</button></li>
+                <li><button class="nav__link" type="button" data-tab-target="analytics">Аналитика</button></li>
+                <li><button class="nav__link" type="button" data-tab-target="news">Новости</button></li>
+            </ul>
+            <button class="nav__cta" type="button" data-tab-target="register">Подать заявку</button>
+        </nav>
+        <div class="hero__content container">
+            <h1>Платформа для организации Counter-Strike лиг</h1>
+            <p>Запускайте сезоны, контролируйте матчи и освещайте сцену CS: под Tier-2 и Tier-3 коллективы со всего мира.</p>
+            <div class="hero__actions">
+                <button class="btn btn--primary js-tab-trigger" type="button" data-tab-target="register">Создать турнир</button>
+                <button class="btn btn--ghost js-tab-trigger" type="button" data-tab-target="streams">Смотреть live</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="tabs">
+            <div class="container">
+                <div class="tabs__controls" role="tablist">
+                    <button class="tabs__button is-active" id="tab-register" type="button" role="tab" aria-selected="true" aria-controls="register" data-tab="register">Регистрация</button>
+                    <button class="tabs__button" id="tab-schedule" type="button" role="tab" aria-selected="false" aria-controls="schedule" data-tab="schedule">Расписание</button>
+                    <button class="tabs__button" id="tab-brackets" type="button" role="tab" aria-selected="false" aria-controls="brackets" data-tab="brackets">Сетка</button>
+                    <button class="tabs__button" id="tab-results" type="button" role="tab" aria-selected="false" aria-controls="results" data-tab="results">Результаты</button>
+                    <button class="tabs__button" id="tab-profiles" type="button" role="tab" aria-selected="false" aria-controls="profiles" data-tab="profiles">Команды</button>
+                    <button class="tabs__button" id="tab-streams" type="button" role="tab" aria-selected="false" aria-controls="streams" data-tab="streams">Трансляции</button>
+                    <button class="tabs__button" id="tab-analytics" type="button" role="tab" aria-selected="false" aria-controls="analytics" data-tab="analytics">Аналитика</button>
+                    <button class="tabs__button" id="tab-news" type="button" role="tab" aria-selected="false" aria-controls="news" data-tab="news">Новости</button>
+                </div>
+            </div>
+        </div>
+
+        <section id="register" class="section section--highlight tab-panel is-active" role="tabpanel" aria-labelledby="tab-register" data-tab="register">
+            <div class="container grid grid--split">
+                <div>
+                    <h2>Регистрация составов CS</h2>
+                    <p>Настройте заявку под свой дивизион: лимит по HLTV-рейтингам, региональные квоты, обязательное подключение к античиту и подтверждение тренера.</p>
+                    <ul class="feature-list">
+                        <li>Импорт состава из HLTV или FACEIT</li>
+                        <li>Гибкие слоты: EU, CIS, LATAM, Северная Америка</li>
+                        <li>Автоматические уведомления в Discord и Steam группы</li>
+                    </ul>
+                    <button class="btn btn--primary" type="button">Открыть регистрацию</button>
+                </div>
+                <div class="card">
+                    <h3>Сбор заявки</h3>
+                    <form class="form">
+                        <label>Тег команды<input type="text" placeholder="9 Pandas Fearless"></label>
+                        <label>Капитан Discord<input type="text" placeholder="kyxsan#2033"></label>
+                        <label>Регион<select><option>Европа</option><option>СНГ</option><option>Северная Америка</option><option>Латинская Америка</option></select></label>
+                        <label>Средний рейтинг HLTV<input type="number" min="900" value="1100"></label>
+                        <button class="btn btn--accent" type="submit">Отправить заявку</button>
+                    </form>
+                </div>
+                <div class="card card--accent">
+                    <h3>Регламент турнира</h3>
+                    <ul class="timeline">
+                        <li><span>05.02</span> Открытие регистрации и проверка демо</li>
+                        <li><span>12.02</span> Жеребьёвка и публикация map pool</li>
+                        <li><span>18.02</span> Старт группового этапа (Bo1)</li>
+                        <li><span>03.03</span> Плей-офф (Bo3) и LAN-финал</li>
+                    </ul>
+                    <button class="btn btn--ghost js-tab-trigger" type="button" data-tab-target="news">Посмотреть объявления</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="schedule" class="section tab-panel" role="tabpanel" aria-labelledby="tab-schedule" data-tab="schedule">
+            <div class="container">
+                <h2>Расписание матчей</h2>
+                <p>Календарь автоматически подстраивает серверы, античит и time slot под команды из разных регионов. Отправляйте mappool и join-линки капитанам за минуту до старта.</p>
+                <div class="chip-group">
+                    <button class="chip is-active" type="button">Все регионы</button>
+                    <button class="chip" type="button">Европа</button>
+                    <button class="chip" type="button">СНГ</button>
+                    <button class="chip" type="button">Северная Америка</button>
+                    <button class="chip" type="button">Латинская Америка</button>
+                </div>
+                <div class="schedule">
+                    <article class="schedule__item">
+                        <h3>Групповой этап • EU</h3>
+                        <p><span>18:00 CET</span> Into the Breach vs ECSTATIC</p>
+                        <p>Сервер: Frankfurt-02 • Map veto 17:40</p>
+                    </article>
+                    <article class="schedule__item">
+                        <h3>Четвертьфинал • CIS</h3>
+                        <p><span>20:30 MSK</span> 9 Pandas Fearless vs Aurora Young</p>
+                        <p>Best of 3 • GOTV: cs.cyberleague.gg:27015</p>
+                    </article>
+                    <article class="schedule__item">
+                        <h3>Upper Bracket • NA</h3>
+                        <p><span>23:00 ET</span> M80 vs Nouns</p>
+                        <p>Analyst desk: Mahone & kassad</p>
+                    </article>
+                </div>
+                <div class="card schedule__table-card">
+                    <h3>Матчи на неделю</h3>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Регион</th>
+                                <th>Матч</th>
+                                <th>Формат</th>
+                                <th>Студия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>13.02 • 19:00 CET</td>
+                                <td>Европа</td>
+                                <td>Endpoint vs Sprout</td>
+                                <td>Bo3</td>
+                                <td>CyberLeague EU</td>
+                            </tr>
+                            <tr>
+                                <td>14.02 • 21:30 MSK</td>
+                                <td>СНГ</td>
+                                <td>FORZE vs Spirit Academy</td>
+                                <td>Bo3</td>
+                                <td>Moscow Production HUB</td>
+                            </tr>
+                            <tr>
+                                <td>16.02 • 18:30 ET</td>
+                                <td>Северная Америка</td>
+                                <td>Wildcard vs BOSS</td>
+                                <td>Bo1</td>
+                                <td>NorthHub Studio</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="brackets" class="section section--alt tab-panel" role="tabpanel" aria-labelledby="tab-brackets" data-tab="brackets">
+            <div class="container">
+                <h2>Турнирные сетки</h2>
+                <p>Автоматическая генерация Swiss и Double Elimination для CS-лиг. Результаты обновляются мгновенно, отображая map score и рейтинг игроков.</p>
+                <div class="bracket">
+                    <div class="bracket__round">
+                        <h3>Upper Bracket</h3>
+                        <div class="bracket__match">
+                            <span>Monte</span>
+                            <span>2</span>
+                            <span>ECSTATIC</span>
+                            <span>1</span>
+                        </div>
+                        <div class="bracket__match">
+                            <span>Apeks Rebels</span>
+                            <span>2</span>
+                            <span>IKLA</span>
+                            <span>0</span>
+                        </div>
+                    </div>
+                    <div class="bracket__round">
+                        <h3>Lower Bracket</h3>
+                        <div class="bracket__match">
+                            <span>Sprout</span>
+                            <span>2</span>
+                            <span>Endpoint</span>
+                            <span>1</span>
+                        </div>
+                        <div class="bracket__match">
+                            <span>9 Pandas Fearless</span>
+                            <span>2</span>
+                            <span>Aurora Young</span>
+                            <span>1</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card bracket__info">
+                    <h3>Настройка этапов</h3>
+                    <p>Комбинируйте Swiss и Double Elimination, добавляйте wildcard-матчи, следите за veto и автоматически назначайте решающую карту.</p>
+                    <ul class="feature-list">
+                        <li>Запись veto и side choice в live-режиме</li>
+                        <li>Экспорт сетки в PDF, HLTV match link и Twitch overlay</li>
+                        <li>Прогнозы зрителей с таблицей best pickers</li>
+                    </ul>
+                    <button class="btn btn--accent js-tab-trigger" type="button" data-tab-target="analytics">Перейти к аналитике</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="results" class="section tab-panel" role="tabpanel" aria-labelledby="tab-results" data-tab="results">
+            <div class="container grid grid--split">
+                <div>
+                    <h2>Публикация результатов</h2>
+                    <p>Матчи подтверждаются капитанами и администратором. Система подтягивает раунды и K/D из демо, обновляя рейтинг и форму игроков мгновенно.</p>
+                    <div class="stats">
+                        <div>
+                            <h3>24</h3>
+                            <p>Сезона CS2 завершено</p>
+                        </div>
+                        <div>
+                            <h3>164</h3>
+                            <p>Составов в базе</p>
+                        </div>
+                        <div>
+                            <h3>89%</h3>
+                            <p>Матчей сыграны вовремя</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Последние результаты</h3>
+                    <ul class="results-list">
+                        <li>
+                            <div>Grand Final • EU Division</div>
+                            <span>Monte 2 : 1 ECSTATIC</span>
+                        </li>
+                        <li>
+                            <div>Lower Final • CIS Division</div>
+                            <span>9 Pandas Fearless 2 : 0 Aurora Young</span>
+                        </li>
+                        <li>
+                            <div>Group Stage • NA Division</div>
+                            <span>Nouns 13 : 9 M80 (Ancient)</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card standings-card">
+                    <h3>Турнирная таблица</h3>
+                    <table class="table table--compact">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Команда</th>
+                                <th>W</th>
+                                <th>L</th>
+                                <th>Рейтинг</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>ECSTATIC</td>
+                                <td>7</td>
+                                <td>2</td>
+                                <td>1475</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Monte</td>
+                                <td>6</td>
+                                <td>3</td>
+                                <td>1452</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Apeks Rebels</td>
+                                <td>5</td>
+                                <td>3</td>
+                                <td>1398</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Sprout</td>
+                                <td>4</td>
+                                <td>4</td>
+                                <td>1345</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="profiles" class="section section--alt tab-panel" role="tabpanel" aria-labelledby="tab-profiles" data-tab="profiles">
+            <div class="container">
+                <h2>Профили игроков и команд</h2>
+                <p>Каждый игрок имеет карточку с ролью, HLTV-рейтингом и формой за последние 30 дней. Организациям доступна брендированная страница с расписанием матчей и медиа-китом.</p>
+                <div class="profiles__tools">
+                    <div class="search-bar">
+                        <input type="search" placeholder="Поиск игроков, тренеров, аналитиков CS">
+                        <button type="button">Найти</button>
+                    </div>
+                    <div class="tag-cloud">
+                        <span class="tag">Rifler</span>
+                        <span class="tag">IGL</span>
+                        <span class="tag">AWPer</span>
+                        <span class="tag">Coach</span>
+                        <span class="tag">Analyst</span>
+                    </div>
+                </div>
+                <div class="profiles">
+                    <div class="profile-card">
+                        <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=300&q=80" alt="Игрок">
+                        <h3>kyxsan</h3>
+                        <p>IGL • Apeks</p>
+                        <ul>
+                            <li>Rating: 1.05 (3 месяца)</li>
+                            <li>Map pool: Mirage, Anubis, Vertigo</li>
+                            <li>Clutch%: 58</li>
+                        </ul>
+                    </div>
+                    <div class="profile-card">
+                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=300&q=80" alt="Команда">
+                        <h3>9 Pandas Fearless</h3>
+                        <p>Организация • CIS</p>
+                        <ul>
+                            <li>Капитан: seized</li>
+                            <li>Winrate: 64%</li>
+                            <li>Матчи в сезоне: 46</li>
+                        </ul>
+                    </div>
+                    <div class="profile-card">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=300&q=80" alt="Игрок">
+                        <h3>juanflatroo</h3>
+                        <p>Entry • Guild Eagles</p>
+                        <ul>
+                            <li>Rating: 1.08 (3 месяца)</li>
+                            <li>Opening duel win%: 56</li>
+                            <li>LAN опыт: 18 ивентов</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card roster-card">
+                    <h3>Состав недели</h3>
+                    <ul class="results-list">
+                        <li>
+                            <div>Европа • Monte</div>
+                            <span>boros • krasnal • volt • demqq • sdy</span>
+                        </li>
+                        <li>
+                            <div>СНГ • Aurora Young</div>
+                            <span>magnojez • sugaR • latt1kk • snailky • waterfaLLZ</span>
+                        </li>
+                        <li>
+                            <div>Балканы • Guild Eagles</div>
+                            <span>juanflatroo • sinnopsyy • rigoN • synii • sener1</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="streams" class="section tab-panel" role="tabpanel" aria-labelledby="tab-streams" data-tab="streams">
+            <div class="container grid grid--split">
+                <div>
+                    <h2>Прямые трансляции</h2>
+                    <p>Интегрируйте Twitch, YouTube и TikTok Live. Лента автоматически включает HUD, задержку 90 секунд и рекламные слоты спонсоров.</p>
+                    <ul class="feature-list">
+                        <li>CS2 OBS Overlays и статистика раундов</li>
+                        <li>Чат модераторов, команды паузы и tech timeouts</li>
+                        <li>Интеграция баннеров партнеров и кейсов</li>
+                    </ul>
+                </div>
+                <div class="stream-card">
+                    <div class="stream-card__status">Live</div>
+                    <div class="stream-card__embed">
+                        <iframe src="https://player.twitch.tv/?channel=esl_csgo&parent=example.com" title="Twitch Stream" allowfullscreen></iframe>
+                    </div>
+                    <div class="stream-card__info">
+                        <h3>CyberLeague CS Matchday</h3>
+                        <p>Каждый четверг в 19:00 МСК разбираем демо, проводим пистолетные раунды на камеру и общаемся с тренерами состава.</p>
+                        <button class="btn btn--accent" type="button">Подписаться</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Расписание трансляций</h3>
+                    <ul class="upcoming">
+                        <li>
+                            <div>
+                                <span class="upcoming__time">12.02 • 18:00 CET</span>
+                                <strong>Into the Breach vs ECSTATIC</strong>
+                            </div>
+                            <a href="#">YouTube</a>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="upcoming__time">13.02 • 21:30 MSK</span>
+                                <strong>9 Pandas Fearless vs Aurora Young</strong>
+                            </div>
+                            <a href="#">Twitch</a>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="upcoming__time">15.02 • 19:00 ET</span>
+                                <strong>M80 vs Nouns</strong>
+                            </div>
+                            <a href="#">VK Play</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics" class="section section--alt tab-panel" role="tabpanel" aria-labelledby="tab-analytics" data-tab="analytics">
+            <div class="container">
+                <h2>Аналитика и отчёты</h2>
+                <p>Следите за ключевыми показателями CS-лиги: пиковый онлайн, популярность карт и активность зрителей. Все данные готовы к экспорту в отчёт для спонсоров.</p>
+                <div class="analytics-grid">
+                    <div class="card analytics-card">
+                        <h3>Онлайн трансляций</h3>
+                        <div class="metric">
+                            <span class="metric__value">42 870</span>
+                            <span class="metric__label">Средний зрительский онлайн</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric__value metric__value--accent">+18%</span>
+                            <span class="metric__label">Рост к прошлому туру</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress__label">Цель: 50 000</div>
+                            <div class="progress__bar">
+                                <span style="width: 86%;"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card analytics-card">
+                        <h3>Популярность карт</h3>
+                        <ul class="chart-list">
+                            <li><span>Mirage</span><span>32%</span></li>
+                            <li><span>Anubis</span><span>24%</span></li>
+                            <li><span>Inferno</span><span>18%</span></li>
+                            <li><span>Nuke</span><span>15%</span></li>
+                            <li><span>Ancient</span><span>11%</span></li>
+                        </ul>
+                    </div>
+                    <div class="card analytics-card">
+                        <h3>Статистика заявок</h3>
+                        <table class="table table--compact">
+                            <thead>
+                                <tr>
+                                    <th>Дивизион</th>
+                                    <th>Составов</th>
+                                    <th>Подтверждено</th>
+                                    <th>Ожидают</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>EU Swiss</td>
+                                    <td>48</td>
+                                    <td>40</td>
+                                    <td>8</td>
+                                </tr>
+                                <tr>
+                                    <td>CIS Closed</td>
+                                    <td>16</td>
+                                    <td>14</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>NA Division</td>
+                                    <td>12</td>
+                                    <td>12</td>
+                                    <td>0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card analytics-card">
+                        <h3>Вовлечённость зрителей</h3>
+                        <div class="engagement">
+                            <div>
+                                <span class="metric__value">15 420</span>
+                                <span class="metric__label">Сообщений в чате</span>
+                            </div>
+                            <div>
+                                <span class="metric__value">6 380</span>
+                                <span class="metric__label">Новых подписок за эфир</span>
+                            </div>
+                            <div>
+                                <span class="metric__value">1 920</span>
+                                <span class="metric__label">Использовано !drop команд</span>
+                            </div>
+                        </div>
+                        <button class="btn btn--ghost js-tab-trigger" type="button" data-tab-target="streams">Посмотреть трансляции</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="news" class="section tab-panel" role="tabpanel" aria-labelledby="tab-news" data-tab="news">
+            <div class="container">
+                <h2>Новости и обновления</h2>
+                <p>Оповещайте команды и зрителей: патчи CS2, интервью с тренерами и закулисье медиа-дней лиги.</p>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-card__tag">Интервью</div>
+                        <h3>kyxsan о переходе Apeks в новую мету</h3>
+                        <p>Лидер коллектива объясняет, как команда адаптируется к обновлённым гранатам и работе с аналитическим отделом.</p>
+                        <a class="news-card__link" href="#">Читать подробнее</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-card__tag">Патч</div>
+                        <h3>Обновление 1.40: изменения Anubis и Vertigo</h3>
+                        <p>Valve переработали точки на А-плантах; мы обновили регламент и обязательный список смоков для проверок.</p>
+                        <a class="news-card__link" href="#">Читать подробнее</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-card__tag">Репортаж</div>
+                        <h3>Media Day: 9 Pandas и Guild Eagles</h3>
+                        <p>Рассказываем, как проходили фотосессии, запись контента и тестирование сетапов для LAN-финала в Белграде.</p>
+                        <a class="news-card__link" href="#">Читать подробнее</a>
+                    </article>
+                </div>
+                <div class="card newsletter-card">
+                    <h3>Рассылка организатора</h3>
+                    <p>Получайте еженедельные обновления о турнире, статус спонсоров и советы по развитию лиги.</p>
+                    <form class="form form--inline">
+                        <label>
+                            Email
+                            <input type="email" placeholder="organizer@league.gg">
+                        </label>
+                        <button class="btn btn--accent" type="submit">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta">
+            <div class="container">
+                <h2>Запустите свой Counter-Strike дивизион сегодня</h2>
+                <p>Настроим античит, оплату взносов, работаем с FACEIT HUB и подготовим отчёты для спонсоров.</p>
+                <div class="cta__actions">
+                    <button class="btn btn--primary js-tab-trigger" type="button" data-tab-target="register">Начать бесплатно</button>
+                    <a class="btn btn--ghost" href="mailto:info@cyberleague.gg">Связаться с менеджером</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__content">
+            <div>
+                <div class="footer__logo">CyberLeague: CS</div>
+                <p>Платформа для любительских и полупрофессиональных Counter-Strike лиг.</p>
+            </div>
+            <div>
+                <h4>Ресурсы</h4>
+                <ul>
+                    <li><a href="#">Гайды по map veto</a></li>
+                    <li><a href="#">Античит и политика безопасности</a></li>
+                    <li><a href="#">Спонсорские пакеты</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="mailto:cs@cyberleague.gg">cs@cyberleague.gg</a></li>
+                    <li><a href="#">Discord-аналитика</a></li>
+                    <li><a href="#">Telegram-канал</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bottom">© 2025 CyberLeague. Все права защищены.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
